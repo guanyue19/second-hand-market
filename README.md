@@ -32,10 +32,13 @@ second-hand-market/
 
 ```bash
 cd backend
-mvn spring-boot:run
+mvn -DskipTests package
+java -jar target/second-hand-market-1.0.0.jar
 ```
 
-后端默认运行在 `http://localhost:8080`。首次启动会自动创建 `./upload` 目录用于保存上传的图片。
+后端默认运行在 `http://localhost:8081`（若本机 8080 被其他程序占用，可在此处改成空闲端口）。首次启动会自动创建 `./upload` 目录用于保存上传的图片。
+
+注意：本项目基于 Spring Boot 3.3 / JDK 17+，请使用 JDK 17 及以上版本运行（`java -version` 确认不是 JDK 11）。如果 PATH 里的 `java` 是 11，请用 JDK 21 的完整路径运行，例如 `"%JAVA_HOME%\bin\java" -jar target\second-hand-market-1.0.0.jar`。
 
 ### 3. 启动前端
 
@@ -45,7 +48,7 @@ npm install
 npm run dev
 ```
 
-浏览器访问 `http://localhost:5173`。开发服务器已把 `/api` 与 `/upload` 代理到 `http://localhost:8080`。
+浏览器访问 `http://localhost:5173`。开发服务器已把 `/api` 与 `/upload` 代理到 `http://localhost:8081`。
 
 ## 演示账号
 
