@@ -21,6 +21,16 @@ second-hand-market/
 
 ## 运行步骤
 
+### 一键启动（推荐）
+
+双击项目根目录下的 `start-all.bat`，脚本会自动完成：启动 MySQL → 检查并初始化数据库 → 启动后端（8081）→ 启动前端（5173）→ 打开浏览器。
+
+- 停止服务：双击 `stop-all.bat`
+- 运行日志：`.run/backend.log`、`.run/frontend.log`
+- 数据库 root 密码默认按 `root` 处理，如与你的 MySQL 不同，请修改 `start-all.ps1` 中的 `$dbPassword` 变量
+
+首次运行前请确认：MySQL 8.0 已安装并启动、本机 `JAVA_HOME` 指向 JDK 17 及以上。
+
 ### 1. 准备数据库（MySQL 8.0）
 
 1. 启动本地 MySQL，确保 root 用户可登录（默认密码在 `backend/src/main/resources/application.yml` 中为 `root`，请按需修改）。
