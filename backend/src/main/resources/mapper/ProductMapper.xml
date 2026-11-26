@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.market.mapper.ProductMapper">
+
+    <resultMap id="ProductVOMap" type="com.example.market.vo.ProductVO">
+        <id column="id" property="id"/>
+        <result column="merchant_id" property="merchantId"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="name" property="name"/>
+        <result column="original_price" property="originalPrice"/>
+        <result column="price" property="price"/>
+        <result column="size" property="size"/>
+        <result column="description" property="description"/>
+        <result column="allow_bargain" property="allowBargain"/>
+        <result column="stock" property="stock"/>
+        <result column="item_condition" property="condition"/>
+        <result column="status" property="status"/>
+        <result column="sales_count" property="salesCount"/>
+        <result column="merchant_name" property="merchantName"/>
+        <result column="merchant_level" property="merchantLevel"/>
+        <result column="good_rate" property="goodRate"/>
+    </resultMap>
+
+    <select id="searchWithMerchant" resultMap="ProductVOMap">
+        SELECT p.id, p.merchant_id, p.category_id, p.name, p.original_price, p.price,
+               p.size, p.description, p.allow_bargain, p.stock, p.item_condition, p.status,
+               p.sales_count,
+               u.name AS merchant_name,
+               u.merchant_level,
+               IFNULL(ROUND(SUM(CASE WHEN mr.rating >= 4 THEN 1 ELSE 0 END) * 100.0
+                    / NULLIF(COUNT(mr.id), 0), 2), 0) AS good_rate
+        FROM products p
+        LEFT JOIN users u ON u.id = p.merchant_id
+        LEFT JOIN merchant_reviews mr ON mr.merchant_id = p.merchant_id
+        <where>
+            p.status = 1
+            <if test="keyword != null and keyword != ''">
+                AND p.name LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+            <if test="categoryId != null">
+                AND p.category_id = #{categoryId}
+            </if>
+        </where>
+        GROUP BY p.id, p.merchant_id, p.category_id, p.name, p.original_price, p.price,
+                 p.size, p.description, p.allow_bargain, p.stock, p.item_condition, p.status,
+                 p.sales_count, u.name, u.merchant_level
+        <choose>
+            <when test="sortBy == 'price'">ORDER BY p.price ${order}</when>
+            <when test="sortBy == 'sales'">ORDER BY p.sales_count ${order}</when>
+            <otherwise>ORDER BY good_rate ${order}</otherwise>
+        </choose>
+    </select>
+</mapper>
