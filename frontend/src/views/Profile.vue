@@ -21,7 +21,7 @@
     <template #header>我的积分</template>
     <p class="balance">积分：{{ points.points }}（100 积分 = 1 元）</p>
     <el-table :data="points.logs">
-      <el-table-column label="变动" prop="change" width="120" />
+      <el-table-column label="变动" prop="changeValue" width="120" />
       <el-table-column label="原因" prop="reason" />
       <el-table-column label="时间" prop="createdAt" width="180" />
     </el-table>

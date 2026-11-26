@@ -61,7 +61,7 @@ public class ProductService {
         p.setDescription(dto.getDescription());
         p.setAllowBargain(dto.getAllowBargain() == null ? 0 : dto.getAllowBargain());
         p.setStock(dto.getStock());
-        p.setCondition(dto.getCondition());
+        p.setItemCondition(dto.getItemCondition());
         p.setStatus(ProductStatus.PENDING.getCode());
         p.setSalesCount(0);
         productMapper.insert(p);

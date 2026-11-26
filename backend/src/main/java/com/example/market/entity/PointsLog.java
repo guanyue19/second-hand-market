@@ -17,8 +17,7 @@ public class PointsLog {
     private Long id;
     private Long userId;
 
-    @TableField("change_value")
-    private Integer change;
+    private Integer changeValue;
     private String reason;
 
     @TableField(fill = FieldFill.INSERT)

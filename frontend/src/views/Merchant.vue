@@ -22,7 +22,7 @@
         <el-input-number v-model="form.stock" :min="1" />
       </el-form-item>
       <el-form-item label="新旧程度">
-        <el-select v-model="form.condition" style="width: 200px">
+        <el-select v-model="form.itemCondition" style="width: 200px">
           <el-option label="全新" value="全新" />
           <el-option label="九成新" value="九成新" />
           <el-option label="八成新" value="八成新" />
@@ -76,7 +76,7 @@ import { publishProduct, getMyProducts, offProduct } from '../api'
 const headers = computed(() => ({ Authorization: `Bearer ${localStorage.getItem('token')}` }))
 const form = reactive({
   name: '', categoryId: 1, originalPrice: 0, price: 0, stock: 1,
-  condition: '九成新', size: '', description: '', allowBargain: 0, images: []
+  itemCondition: '九成新', size: '', description: '', allowBargain: 0, images: []
 })
 const products = ref([])
 

@@ -46,7 +46,7 @@ public class PointsService {
     private void addLog(Long userId, int change, String reason) {
         PointsLog log = new PointsLog();
         log.setUserId(userId);
-        log.setChange(change);
+        log.setChangeValue(change);
         log.setReason(reason);
         pointsLogMapper.insert(log);
     }

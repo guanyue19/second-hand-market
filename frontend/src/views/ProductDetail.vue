@@ -8,7 +8,7 @@
         <div class="info">
           <h2>{{ p.name }}</h2>
           <p class="price">￥{{ p.price }} <del v-if="p.originalPrice">￥{{ p.originalPrice }}</del></p>
-          <p>成色：{{ p.condition }}　库存：{{ p.stock }}　销量：{{ p.salesCount }}</p>
+          <p>成色：{{ p.itemCondition }}　库存：{{ p.stock }}　销量：{{ p.salesCount }}</p>
           <p>商家：{{ p.merchantName }}（等级 {{ p.merchantLevel }}，好评率 {{ p.goodRate }}%）</p>
           <p>是否议价：{{ p.allowBargain ? '允许' : '不允许' }}</p>
           <p class="desc">{{ p.description }}</p>

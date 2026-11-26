@@ -26,8 +26,7 @@ public class Product {
     private Integer allowBargain;
     private Integer stock;
 
-    @TableField("item_condition")
-    private String condition;
+    private String itemCondition;
     private Integer status;
     private Integer salesCount;
 

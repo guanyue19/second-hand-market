@@ -14,7 +14,7 @@
         <result column="description" property="description"/>
         <result column="allow_bargain" property="allowBargain"/>
         <result column="stock" property="stock"/>
-        <result column="item_condition" property="condition"/>
+        <result column="item_condition" property="itemCondition"/>
         <result column="status" property="status"/>
         <result column="sales_count" property="salesCount"/>
         <result column="merchant_name" property="merchantName"/>

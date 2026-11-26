@@ -28,6 +28,6 @@ public class ProductDTO {
     @NotNull(message = "库存数量不能为空")
     private Integer stock;
 
-    private String condition;
+    private String itemCondition;
     private List<String> images;
 }

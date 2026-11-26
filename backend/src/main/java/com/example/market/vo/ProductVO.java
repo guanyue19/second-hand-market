@@ -16,7 +16,7 @@ public class ProductVO {
     private String description;
     private Integer allowBargain;
     private Integer stock;
-    private String condition;
+    private String itemCondition;
     private Integer status;
     private Integer salesCount;
     private String merchantName;
