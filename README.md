@@ -37,6 +37,7 @@ second-hand-market/
 2. 依次执行：
    - `sql/schema.sql`（创建数据库 `2024011358` 与全部表）
    - `sql/data.sql`（插入演示账号与商品）
+   - `sql/more_data.sql`（扩充更多品类、商品、第二个商家与评价，可重复执行）
 
 ### 2. 启动后端
 

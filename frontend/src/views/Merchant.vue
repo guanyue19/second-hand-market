@@ -11,6 +11,12 @@
           <el-option label="数码电子" :value="2" />
           <el-option label="生活用品" :value="3" />
           <el-option label="运动户外" :value="4" />
+          <el-option label="服饰鞋包" :value="5" />
+          <el-option label="图书文具" :value="6" />
+          <el-option label="家电" :value="7" />
+          <el-option label="美妆个护" :value="8" />
+          <el-option label="乐器" :value="9" />
+          <el-option label="宠物用品" :value="10" />
         </el-select>
       </el-form-item>
       <el-form-item label="原价 / 现价">

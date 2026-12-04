@@ -13,6 +13,10 @@ export default defineConfig({
       '/upload': {
         target: 'http://localhost:8081',
         changeOrigin: true
+      },
+      '/demo': {
+        target: 'http://localhost:8081',
+        changeOrigin: true
       }
     }
   }

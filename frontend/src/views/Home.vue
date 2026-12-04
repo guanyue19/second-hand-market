@@ -2,6 +2,9 @@
   <div>
     <div class="toolbar">
       <el-input v-model="query.keyword" placeholder="搜索商品名称" clearable style="width: 260px" @keyup.enter="load" />
+      <el-select v-model="query.categoryId" placeholder="全部分类" clearable style="width: 150px">
+        <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id" />
+      </el-select>
       <el-select v-model="query.sortBy" style="width: 140px">
         <el-option label="按好评率" value="rating" />
         <el-option label="按价格" value="price" />
@@ -48,7 +51,12 @@ import { useRouter } from 'vue-router'
 import { getProducts, getProduct } from '../api'
 
 const router = useRouter()
-const query = reactive({ keyword: '', sortBy: 'rating', order: 'desc', page: 1, size: 12 })
+const query = reactive({ keyword: '', categoryId: undefined, sortBy: 'rating', order: 'desc', page: 1, size: 12 })
+const categories = [
+  { id: 1, name: '教材书籍' }, { id: 2, name: '数码电子' }, { id: 3, name: '生活用品' },
+  { id: 4, name: '运动户外' }, { id: 5, name: '服饰鞋包' }, { id: 6, name: '图书文具' },
+  { id: 7, name: '家电' }, { id: 8, name: '美妆个护' }, { id: 9, name: '乐器' }, { id: 10, name: '宠物用品' }
+]
 const list = ref([])
 const total = ref(0)
 const firstImage = (p) => {
@@ -56,7 +64,8 @@ const firstImage = (p) => {
 }
 
 const load = async () => {
-  const res = await getProducts(query)
+  const params = { ...query, categoryId: query.categoryId || undefined }
+  const res = await getProducts(params)
   list.value = res.data.records || []
   total.value = Number(res.data.total || 0)
   await Promise.all(list.value.map(async (p) => {

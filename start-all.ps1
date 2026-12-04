@@ -52,6 +52,8 @@ if ($exists -ne '1') {
     if ($LASTEXITCODE -ne 0) { Pop-Location; Write-Host '[ERROR] schema.sql import failed.'; exit 1 }
     & $mysql @baseArgs -e 'source data.sql' 2>$null
     if ($LASTEXITCODE -ne 0) { Pop-Location; Write-Host '[ERROR] data.sql import failed.'; exit 1 }
+    & $mysql @baseArgs -e 'source more_data.sql' 2>$null
+    if ($LASTEXITCODE -ne 0) { Pop-Location; Write-Host '[ERROR] more_data.sql import failed.'; exit 1 }
     Pop-Location
     Write-Host 'Database initialized.'
 } else {
